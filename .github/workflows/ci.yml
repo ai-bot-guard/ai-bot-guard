@@ -28,7 +28,7 @@ jobs:
         with:
           repository: ai-bots-db/ai-bots-db
           path: ai-bots-db
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -68,7 +68,7 @@ jobs:
         with:
           repository: ai-bots-db/ai-bots-db
           path: ai-bots-db
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -89,7 +89,7 @@ jobs:
         with:
           repository: ai-bots-db/ai-bots-db
           path: ai-bots-db
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - uses: denoland/setup-deno@v2
