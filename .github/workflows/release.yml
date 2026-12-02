@@ -16,10 +16,10 @@ jobs:
       contents: write # create the GitHub release
       id-token: write # npm provenance / trusted publishing
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: ai-bot-guard
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ai-bots-db/ai-bots-db
           path: ai-bots-db

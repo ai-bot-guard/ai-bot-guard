@@ -21,10 +21,10 @@ jobs:
     name: Lint, format, types, coverage, package
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: ai-bot-guard
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ai-bots-db/ai-bots-db
           path: ai-bots-db
@@ -61,10 +61,10 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: ['20.19', '22', '24']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: ai-bot-guard
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ai-bots-db/ai-bots-db
           path: ai-bots-db
@@ -82,10 +82,10 @@ jobs:
     name: Deno and Bun smoke test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: ai-bot-guard
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ai-bots-db/ai-bots-db
           path: ai-bots-db
