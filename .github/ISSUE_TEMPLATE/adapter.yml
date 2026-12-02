@@ -1,0 +1,22 @@
+name: 🔌 Adapter request
+description: Support another framework or runtime
+labels: [adapter, enhancement]
+body:
+  - type: input
+    id: framework
+    attributes:
+      label: Framework / runtime
+      placeholder: Fastify 5
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why can the existing adapters not be used?
+      description: Many runtimes already work with `ai-bot-guard/fetch` or `ai-bot-guard/express`.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to build it (see "Writing an adapter" in CONTRIBUTING.md)

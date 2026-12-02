@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# While ai-bot-guard depends on a local checkout of ai-bots-db ("file:../ai-bots-db/packages/js"),
+# both repos are checked out side by side. Once the dependency is a normal npm version range,
+# the second checkout is harmless and can be removed.
+jobs:
+  quality:
+    name: Lint, format, types, coverage, package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ai-bot-guard
+      - uses: actions/checkout@v4
+        with:
+          repository: ai-bots-db/ai-bots-db
+          path: ai-bots-db
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ai-bot-guard/package-lock.json
+      - name: Install
+        working-directory: ai-bot-guard
+        run: npm ci
+      - name: Lint
+        working-directory: ai-bot-guard
+        run: npm run lint
+      - name: Format
+        working-directory: ai-bot-guard
+        run: npm run format:check
+      - name: Types
+        working-directory: ai-bot-guard
+        run: npm run typecheck
+      - name: Tests with coverage
+        working-directory: ai-bot-guard
+        run: npm run test:coverage
+      - name: Package types (attw)
+        working-directory: ai-bot-guard
+        run: npx attw --pack . --profile esm-only
+
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['20.19', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ai-bot-guard
+      - uses: actions/checkout@v4
+        with:
+          repository: ai-bots-db/ai-bots-db
+          path: ai-bots-db
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: ai-bot-guard/package-lock.json
+      - working-directory: ai-bot-guard
+        run: npm ci
+      - working-directory: ai-bot-guard
+        run: npm test
+
+  runtimes:
+    name: Deno and Bun smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ai-bot-guard
+      - uses: actions/checkout@v4
+        with:
+          repository: ai-bots-db/ai-bots-db
+          path: ai-bots-db
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - uses: oven-sh/setup-bun@v2
+      - working-directory: ai-bot-guard
+        run: npm ci && npm run build
+      - name: Bun
+        working-directory: ai-bot-guard
+        run: bun test/smoke/fetch-runtime.mjs
+      - name: Deno
+        working-directory: ai-bot-guard
+        run: deno run --allow-read --allow-env test/smoke/fetch-runtime.mjs

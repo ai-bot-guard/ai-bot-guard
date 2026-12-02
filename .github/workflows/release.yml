@@ -1,0 +1,48 @@
+name: Release
+
+# Push a tag like v0.2.0 to publish. See RELEASING.md.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # npm provenance / trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ai-bot-guard
+      - uses: actions/checkout@v4
+        with:
+          repository: ai-bots-db/ai-bots-db
+          path: ai-bots-db
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Tag matches package.json
+        working-directory: ai-bot-guard
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "tag=${GITHUB_REF_NAME} package=v${VERSION}"
+          test "${GITHUB_REF_NAME}" = "v${VERSION}"
+      - name: Install
+        working-directory: ai-bot-guard
+        run: npm ci
+      - name: Publish to npm (prepublishOnly runs the full check suite)
+        working-directory: ai-bot-guard
+        run: npm publish --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Create GitHub release
+        working-directory: ai-bot-guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
