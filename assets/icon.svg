@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AI Bot Guard">
+  <title>AI Bot Guard</title>
+  <path d="M32 5 L53 13 V30 C53 43.5 44 53.5 32 59 C20 53.5 11 43.5 11 30 V13 Z" fill="#111827"/>
+  <circle cx="32" cy="30" r="10" fill="#15803D"/>
+  <circle cx="32" cy="30" r="4" fill="#FFFFFF"/>
+</svg>

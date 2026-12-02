@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🤖 A bot is missing or its data is wrong
+    url: https://github.com/ai-bots-db/ai-bots-db/issues/new/choose
+    about: Bot data lives in ai-bots-db. Report it there and every AI Bot Guard user gets the fix.
+  - name: 💬 Question or idea
+    url: https://github.com/ai-bot-guard/ai-bot-guard/discussions
+    about: Ask and discuss in GitHub Discussions.
+  - name: 🔒 Security vulnerability
+    url: https://github.com/ai-bot-guard/ai-bot-guard/security/advisories/new
+    about: Please report security issues privately.

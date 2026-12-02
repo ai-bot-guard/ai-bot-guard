@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 128" width="560" height="128" role="img" aria-label="AI Bot Guard">
+  <title>AI Bot Guard</title>
+  <g transform="scale(2)">
+    <path d="M32 5 L53 13 V30 C53 43.5 44 53.5 32 59 C20 53.5 11 43.5 11 30 V13 Z" fill="#F8FAFC"/>
+    <circle cx="32" cy="30" r="10" fill="#16A34A"/>
+    <circle cx="32" cy="30" r="4" fill="#0D1117"/>
+  </g>
+  <text x="146" y="84" font-family="'Space Grotesk', 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1" fill="#F8FAFC">AI Bot Guard</text>
+</svg>

@@ -1,0 +1,106 @@
+{
+  "name": "ai-bot-guard",
+  "version": "1.0.0",
+  "description": "Block AI training bots, stay visible in AI search. Detect, verify and control AI crawlers (GPTBot, ClaudeBot, PerplexityBot…) in Express, Hono, Next.js, Cloudflare Workers, Deno and Bun.",
+  "keywords": [
+    "ai",
+    "ai-bots",
+    "ai-crawlers",
+    "bot-detection",
+    "bot-protection",
+    "crawler",
+    "scraper",
+    "anti-scraping",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "robots-txt",
+    "rate-limit",
+    "middleware",
+    "express",
+    "hono",
+    "nextjs",
+    "cloudflare-workers"
+  ],
+  "homepage": "https://github.com/ai-bot-guard/ai-bot-guard#readme",
+  "bugs": {
+    "url": "https://github.com/ai-bot-guard/ai-bot-guard/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai-bot-guard/ai-bot-guard.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "author": "ckgiri (https://www.npmjs.com/~ckgiri)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./express": {
+      "types": "./dist/adapters/node.d.ts",
+      "default": "./dist/adapters/node.js"
+    },
+    "./node": {
+      "types": "./dist/adapters/node.d.ts",
+      "default": "./dist/adapters/node.js"
+    },
+    "./hono": {
+      "types": "./dist/adapters/hono.d.ts",
+      "default": "./dist/adapters/hono.js"
+    },
+    "./fetch": {
+      "types": "./dist/adapters/fetch.d.ts",
+      "default": "./dist/adapters/fetch.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "ai-bot-guard": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test \"test/*.test.js\"",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/**\" --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=90 \"test/*.test.js\"",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run check:package",
+    "prepublishOnly": "node scripts/check-publish.mjs && npm run check"
+  },
+  "dependencies": {
+    "ai-bots-db": "^1.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "express": "^5.1.0",
+    "hono": "^4.10.0",
+    "prettier": "^3.10.1",
+    "publint": "^0.3.25",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.74.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
